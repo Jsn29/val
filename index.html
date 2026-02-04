@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Valentine</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <style>
+      body {
+        background: #ffe4ec;
+        font-family: system-ui, sans-serif;
+        text-align: center;
+        padding-top: 80px;
+      }
+
+      h1 {
+        font-size: 40px;
+      }
+
+      button {
+        padding: 16px 26px;
+        font-size: 20px;
+        margin: 12px;
+        border-radius: 30px;
+        border: none;
+        cursor: pointer;
+      }
+
+      #yesBtn {
+        background: hotpink;
+        color: white;
+      }
+
+      #noBtn {
+        background: lightgray;
+        position: relative;
+        transition: transform 0.15s ease;
+      }
+
+      #mainImage {
+        width: 220px;
+        margin-bottom: 20px;
+        border-radius: 20px;
+        transition: width 0.3s ease;
+      }
+
+      #result {
+        display: none;
+        margin-top: 20px;
+      }
+
+      #result h2 {
+        font-size: 48px;
+      }
+
+      #result p {
+        font-size: 36px;
+      }
+
+
+    </style>
+  </head>
+
+  <body>
+
+    <img
+      id="mainImage"
+      src="https://media1.tenor.com/m/WXgXHvt4BG0AAAAd/cat-gun.gif"
+      alt="Cute cat"
+    />
+
+    <div id="introText">
+      <h1>Lauren will you be my Valentine?</h1>
+      <p>i will kill myself if you click no</p>
+    </div>
+  
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+
+    <div id="result">
+        <h2>You're gay!!</h2>
+        <p>YAY 💖</p>
+      </div>      
+  
+      <script>
+        const yesBtn = document.getElementById("yesBtn");
+        const noBtn = document.getElementById("noBtn");
+        const result = document.getElementById("result");
+        const image = document.getElementById("mainImage");
+      
+        yesBtn.onclick = function () {
+          yesBtn.style.display = "none";
+          noBtn.style.display = "none";
+          result.style.display = "block";
+
+          document.getElementById("introText").style.display = "none";
+
+          image.src = "pinkblehh.png";
+          image.style.width = "350px";
+
+          confetti({
+            particleCount: 150,
+            spread: 100,
+            origin: { y: 0.6 }
+          });
+        };
+
+      
+        noBtn.onclick = function (e) {
+          e.preventDefault();
+        };
+      
+        document.addEventListener("mousemove", function (e) {
+          const rect = noBtn.getBoundingClientRect();
+          const btnX = rect.left + rect.width / 2;
+          const btnY = rect.top + rect.height / 2;
+      
+          const dx = btnX - e.clientX;
+          const dy = btnY - e.clientY;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+      
+          if (distance < 120) {
+            const moveX = (dx / distance) * 120;
+            const moveY = (dy / distance) * 120;
+            noBtn.style.transform = `translate(${moveX}px, ${moveY}px)`;
+          }
+        });
+      </script>
+      
+      
+      
+      
+  </body>
+  
+  
+  
+</html>
+
